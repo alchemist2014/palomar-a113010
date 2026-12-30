@@ -1,5 +1,7 @@
 # OEIS A113010: fixed points of length raised to digit sum below length 10, and a reduction to finite checks
 
+Formal verification overview: https://alchemist2014.github.io/verification.html (no manuscript page yet)
+
 For a(n) = (number of decimal digits of n)^(digit sum of n) (OEIS A113010), Lean 4 proofs of:
 
 - `small_length`: for n with fewer than 10 decimal digits, a(n) = n only for n = 1 and n = 32.
