@@ -22,7 +22,7 @@ sources:
     id: https://oeis.org/A113010
     type: original-proof
     relationship: other
-    note: "This repository is the first presentation of these results; the statement of the problem is the OEIS A113010 entry."
+    note: "First standalone repository presentation of these results; the same Lean file and research note were public on 2026-11-30 in the alchemist2014/open-math-agents fork (commit 5826b1c) and as Left to Solve desk note #593160. The statement of the problem is the OEIS A113010 entry."
   - title: "OEIS A113010: a(n) = (number of digits of n)^(sum of digits of n)"
     id: https://oeis.org/A113010
     type: web discussion
@@ -39,7 +39,7 @@ sources:
     note: "Searches up to 10^1000 (Chai Wah Wu, 2019), 10^5 digits (@rleshner) and two million digits (@jknollm); none of these is a proof."
 
 status:
-  scope: "Complete proofs of the four listed statements; no sorry in the Solution. Whether some length d >= 10 has a fixed point stays open (no witness found up to d = 28326)."
+  scope: "Complete proofs of the four listed statements; no sorry in the Solution. Whether some length d >= 10 has a fixed point stays open (no witness is known; the searches in this project cover d <= 100000, and desk reports reach two million digits)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -86,9 +86,10 @@ fidelity:
   divergences: "None: the definition a is copied verbatim from FormalConjectures/OEIS/113010.lean (namespace OeisA113010). The full conjecture is not proved, only the statements listed."
 
 review:
-  status: "unchecked"
-  reviewers: []
-  notes: "No separate review of the statements was performed before submission. The Lean kernel accepted the proofs; #print axioms reports propext, Classical.choice and Quot.sound."
+  status: "agent-reviewed"
+  reviewers:
+    - "Hermes Agent subagent (independent statement check)"
+  notes: "A separate helper checked the definitions and statements against the source and FormalConjectures/OEIS/113010.lean, reproduced the build and the search to d = 100000, and reported PASS (2026-12-30); it found two documentation errors (the 'first presentation' note and the unsourced 28326 bound), fixed here. The Lean kernel accepted the proofs; #print axioms reports propext, Classical.choice and Quot.sound. No human review was performed before submission."
 
 alignment:
   namespace: OeisA113010

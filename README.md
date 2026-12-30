@@ -9,7 +9,7 @@ For a(n) = (number of decimal digits of n)^(digit sum of n) (OEIS A113010), Lean
 - `question_iff_lengths`: a fixed point other than 1 and 32 exists iff some d >= 10 passes the
   check of `fixed_iff_candidate`.
 
-Whether any d >= 10 passes it stays open (no witness found up to d = 28326).
+Whether any d >= 10 passes it stays open (no witness is known; searches in this project cover d <= 100000, desk reports reach two million digits).
 
 ## Prior work
 
