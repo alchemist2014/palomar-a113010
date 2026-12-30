@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OeisA113010.fixed_iff_candidate",
+    "OeisA113010.unique_at_length",
+    "OeisA113010.small_length",
+    "OeisA113010.question_iff_lengths"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

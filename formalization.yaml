@@ -1,0 +1,112 @@
+version: v0.4
+
+project:
+  name: "OEIS A113010: fixed points of length raised to digit sum below length 10, and a reduction to finite checks"
+  description: "For a(n) = (number of decimal digits of n)^(digit sum of n) (OEIS A113010), Lean 4 proofs that: for n with fewer than 10 decimal digits, a(n) = n only for n = 1 and n = 32; for lengths d >= 10, a fixed point n of length d exists iff n = d^(candidateExponent d) has length d and digit sum candidateExponent d; at each length d >= 10 there is at most one fixed point; and a fixed point other than 1 and 32 exists iff some length d >= 10 passes that finite check. Whether any d >= 10 passes it stays open."
+  authors:
+    - Jamar Johnson
+  responsible_maintainers:
+    - Jamar Johnson
+  license: Apache-2.0
+
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - 11A63
+
+sources:
+  - title: "Fixed points of length raised to digit sum: lengths below 10 classified and the question reduced to one check per length (OEIS A113010)"
+    authors:
+      - Jamar Johnson
+    id: https://oeis.org/A113010
+    type: original-proof
+    relationship: other
+    note: "This repository is the first presentation of these results; the statement of the problem is the OEIS A113010 entry."
+  - title: "OEIS A113010: a(n) = (number of digits of n)^(sum of digits of n)"
+    id: https://oeis.org/A113010
+    type: web discussion
+    relationship: background
+    note: "The sequence and the question of its fixed points."
+  - title: "Left to Solve: OeisA113010.conjecture"
+    id: https://lefttosolve.com
+    type: web discussion
+    relationship: background
+    note: "The same conjecture in the Left to Solve database; not submitted there."
+  - title: "Earlier computational searches for fixed points (Chai Wah Wu 2019; @rleshner; @jknollm)"
+    type: web discussion
+    relationship: background
+    note: "Searches up to 10^1000 (Chai Wah Wu, 2019), 10^5 digits (@rleshner) and two million digits (@jknollm); none of these is a proof."
+
+status:
+  scope: "Complete proofs of the four listed statements; no sorry in the Solution. Whether some length d >= 10 has a fixed point stays open (no witness found up to d = 28326)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: "OeisA113010.fixed_iff_candidate"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "OeisA113010.unique_at_length"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "OeisA113010.small_length"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "OeisA113010.question_iff_lengths"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - OpenAI Codex
+      framework: "OpenAI Codex"
+      tool_setup: "OpenAI Codex with Lean 4 and Mathlib; the Lean kernel checked the proofs."
+      notes: "The proofs and their Lean formalization were produced by OpenAI Codex, directed by Jamar Johnson (GitHub alchemist2014), 2026-11-29."
+  notes: "One automated system wrote the proof; the author directed the work; the Lean build and the axioms were checked by automated tools."
+
+fidelity:
+  divergences: "None: the definition a is copied verbatim from FormalConjectures/OEIS/113010.lean (namespace OeisA113010). The full conjecture is not proved, only the statements listed."
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: "No separate review of the statements was performed before submission. The Lean kernel accepted the proofs; #print axioms reports propext, Classical.choice and Quot.sound."
+
+alignment:
+  namespace: OeisA113010
+  statements:
+    - source: "OEIS A113010: fixed points of a(n) = digits(n)^(digit sum of n)"
+      lean: "OeisA113010.small_length"
+      module: "Solution"
+      status: proved
+      note: "Lengths below 10: only 1 and 32."
+    - source: "OEIS A113010: fixed points"
+      lean: "OeisA113010.fixed_iff_candidate"
+      module: "Solution"
+      status: proved
+      note: "Reduction for d >= 10."
+    - source: "OEIS A113010: fixed points"
+      lean: "OeisA113010.question_iff_lengths"
+      module: "Solution"
+      status: proved
+      note: "A fixed point other than 1 and 32 exists iff some d >= 10 passes the check."
+
+acknowledgements: "The OEIS A113010 entry and its contributors for the sequence and the question; Chai Wah Wu, @rleshner and @jknollm for earlier computational searches."
